@@ -2,6 +2,10 @@
 
 This is a service that displays CPU and GPU temperatures on the [Antec Flux Pro](https://www.antec.com/product/case/flux-pro) display. It supports NVIDIA GPUs through NVML and reads CPU temperatures using system sensors.
 
+> [!NOTE]
+> This is a fork of [nishtahir/antec-flux-pro-display](https://github.com/nishtahir/antec-flux-pro-display).
+> It aims to solve the existing issues with the original and also serves as the potential continuation, as the original seems to no longer be actively maintained.
+
 ## Installation
 
 ### Quick Start (Recommended)
@@ -10,9 +14,23 @@ This is a service that displays CPU and GPU temperatures on the [Antec Flux Pro]
 $ curl -fsSL https://raw.githubusercontent.com/nishtahir/antec-flux-pro-display/refs/heads/main/.ci/install.sh | bash 
 ```
 
+### Arch Linux
+
+The package is available on the AUR as [af-pro-display-bin](https://aur.archlinux.org/packages/af-pro-display-bin). Install it with your AUR helper of choice:
+
+```bash
+paru -S af-pro-display-bin
+```
+
+Then enable and start the service:
+
+```bash
+sudo systemctl enable --now af-pro-display.service
+```
+
 ### Using the Debian Package
 
-Download the latest debian package from the [releases](https://github.com/nishtahir/antec-flux-pro-display/releases) page.
+Download the latest Debian package from the [releases](https://github.com/nishtahir/antec-flux-pro-display/releases) page.
 
 ```bash
 sudo apt install your-download-path/af-pro-display.deb
@@ -32,7 +50,7 @@ cd af-pro-display
 cargo build --release
 ```
 
-3. Build the debian package:
+3. Build the Debian package:
 ```bash
 cargo install cargo-deb
 cargo deb
@@ -78,12 +96,7 @@ lsusb | grep "2022:0522"
 ls -l /dev/bus/usb/$(lsusb | grep "2022:0522" | cut -d' ' -f2,4 | sed 's/:/\//')
 ```
 
-3. Verify group membership:
-```bash
-groups | grep plugdev
-```
-
-4. Check service logs for errors:
+3. Check service logs for errors:
 ```bash
 journalctl -u af-pro-display -n 50 --no-pager
 ```
